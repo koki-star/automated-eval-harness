@@ -20,7 +20,7 @@ PROMPTS = {
 
 # The prompt the bot uses when no mode is given (CI uses this one).
 # "baseline" answers only from the context. "creative" is the creative and speculative prompt.
-DEFAULT_MODE = "baseline"
+DEFAULT_MODE = "creative"
 
 STOP_WORDS = {
     "a", "an", "the", "is", "are", "was", "it", "to", "from", "for", "on", "in", "of",
