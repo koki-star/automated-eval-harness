@@ -1,0 +1,20 @@
+[project]
+name = "ci-cd-evaluation-harness"
+version = "0.1.0"
+description = "CI/CD evaluation harness and hallucination regression gate for a campus FAQ bot"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic",
+    "streamlit",
+    "pandas",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

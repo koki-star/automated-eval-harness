@@ -1,0 +1,46 @@
+# Virtual environments and Python cache
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.pyc
+*.egg-info/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+secrets/
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Logs and generated reports
+*.log
+logs/
+reports/
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Build output
+dist/
+build/
+coverage/
+.coverage
+htmlcov/
+node_modules/
+
+# uv creates this lock file on each computer
+uv.lock
+
+# iCloud duplicate files
+* 2
+* 2.*
+* 3
+* 3.*

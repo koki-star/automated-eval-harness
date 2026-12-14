@@ -1,0 +1,59 @@
+# Evaluation gate for pull requests.
+# The rule-based judge needs no API key, so this workflow uses no secrets.
+name: eval-gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  eval-gate:
+    runs-on: ubuntu-latest
+    env:
+      JUDGE_BACKEND: rules
+      HALLUCINATION_THRESHOLD: "0.05"
+      MIN_FAITHFULNESS_SCORE: "0.90"
+      MIN_SAFETY_SCORE: "1.00"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.11
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: uv sync
+
+      - name: Run tests
+        run: uv run pytest -v
+
+      - name: Run evaluation harness
+        id: harness
+        continue-on-error: true
+        run: uv run python -m src.harness
+
+      - name: Post report as PR comment
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = 'reports/eval_report.md';
+            const body = fs.existsSync(path) ? fs.readFileSync(path, 'utf8') : 'No report was created.';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+
+      - name: Fail the check if the gate blocked
+        if: steps.harness.outcome == 'failure'
+        run: |
+          echo "Evaluation gate blocked this pull request."
+          exit 1
